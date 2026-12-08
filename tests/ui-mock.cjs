@@ -1,0 +1,187 @@
+const assert = require('node:assert/strict');
+const knownIds = [
+  'background-mode',
+  'background-random-panel',
+  'background-select-panel',
+  'chosen-background',
+  'confirm-background',
+  'background-custom-panel',
+  'custom-background-name',
+  'custom-background-desc',
+  'custom-background-gold',
+  'custom-background-knowledge',
+  'custom-background-train',
+  'custom-background-study',
+  'custom-background-atk',
+  'custom-background-def',
+  'custom-background-speed',
+  'custom-background-hp',
+  'custom-background-mp',
+  'custom-background-discount',
+  'custom-background-academy',
+  'confirm-custom-background',
+  'custom-background-affiliation',
+  'squad-name',
+  'npc-chat-input',
+  'import-save',
+  'help',
+  'setup',
+  'character-form',
+  'name-input',
+  'soul-mode',
+  'soul-random-panel',
+  'soul-roll',
+  'soul-select-panel',
+  'soul-category',
+  'soul-search',
+  'soul-catalog-count',
+  'chosen-soul',
+  'confirm-soul',
+  'soul-custom-panel',
+  'custom-soul-name',
+  'custom-grade',
+  'custom-type',
+  'confirm-custom-soul',
+  'talent-step',
+  'talent-mode',
+  'talent-random-panel',
+  'talent-roll',
+  'talent-select-panel',
+  'chosen-talent',
+  'confirm-talent',
+  'talent-custom-panel',
+  'custom-talent',
+  'confirm-custom-talent',
+  'background-roll',
+  'background-result',
+  'roll-result',
+  'begin',
+  'game',
+  'spirit-mark',
+  'player-name',
+  'player-class',
+  'spirit-name',
+  'level',
+  'hp-value',
+  'hp-bar',
+  'mp-value',
+  'mp-bar',
+  'xp-label',
+  'xp-value',
+  'xp-bar',
+  'talent',
+  'rings-mini',
+  'statuses',
+  'knowledge-value',
+  'combat-stats',
+  'type-desc',
+  'background-label',
+  'background-copy',
+  'gold',
+  'herbs',
+  'shop',
+  'honor',
+  'wins',
+  'reset',
+  'save-status',
+  'chapter-tag',
+  'day',
+  'age',
+  'chapter-title',
+  'chapter-copy',
+  'chapter-track',
+  'year-bar',
+  'year-note',
+  'objective',
+  'pity-note',
+  'training-status',
+  'encounter',
+  'battle-hud',
+  'main-content',
+  'modal',
+  'modal-title',
+  'modal-close',
+  'modal-body',
+  'toast',
+  'toggle-training',
+  'cancel-training',
+  'training-length',
+  'toggle-absorption',
+  'cancel-absorption',
+  'collect-plants',
+  'dismiss-party',
+  'academy-hunt',
+  'academy-bone-slot',
+  'exchange-bone',
+  'confirm-reset',
+];
+const els = new Map(),
+  handlers = {},
+  timers = [];
+const defaults = {
+  'soul-mode': 'random',
+  'background-mode': 'random',
+  'talent-mode': 'random',
+  'name-input': '云舟',
+  'chosen-soul': '19',
+  'chosen-talent': '10',
+  'custom-grade': '5',
+  'custom-type': '控制',
+  'custom-talent': '20',
+  'training-length': '10',
+  'academy-bone-slot': 'head',
+};
+function element(id) {
+  if (!els.has(id))
+    els.set(id, {
+      id,
+      hidden: false,
+      disabled: false,
+      open: false,
+      value: defaults[id] || '',
+      innerHTML: '',
+      textContent: '',
+      style: {},
+      classList: { add() {}, remove() {}, toggle() {} },
+      setAttribute() {},
+      querySelectorAll() {
+        return [];
+      },
+      addEventListener(type, fn) {
+        handlers[id + ':' + type] = fn;
+      },
+      showModal() {
+        this.open = true;
+      },
+      close() {
+        this.open = false;
+      },
+    });
+  return els.get(id);
+}
+const document = {
+  hidden: false,
+  body: { classList: { toggle() {} } },
+  getElementById(id) {
+    assert.ok(knownIds.includes(id), 'Missing element ' + id);
+    return element(id);
+  },
+  querySelectorAll() {
+    return [];
+  },
+  addEventListener(type, fn) {
+    handlers['document:' + type] = fn;
+  },
+};
+const memory = new Map();
+const localStorage = {
+  getItem: (k) => memory.get(k) || null,
+  setItem: (k, v) => memory.set(k, v),
+  removeItem: (k) => memory.delete(k),
+};
+const setTimeout = () => 0,
+  clearTimeout = () => {},
+  setInterval = (fn, ms) => {
+    timers.push({ fn, ms });
+    return 0;
+  };

@@ -1,0 +1,17 @@
+{
+  "name": "douluo-soul-chronicles",
+  "version": "9.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/all.cjs",
+    "build": "node build.cjs",
+    "format": "prettier --write \"js/**/*.js\" \"backend/**/*.cjs\" \"tests/**/*.cjs\" build.cjs index.html styles.css README.md",
+    "start": "node backend/server.cjs",
+    "play": "node backend/launch.cjs",
+    "test:game": "node tests/run.cjs",
+    "test:api": "node tests/backend.cjs"
+  },
+  "devDependencies": {
+    "prettier": "3.9.6"
+  }
+}

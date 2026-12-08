@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0e191a" />
+    <title>斗罗大陆 · 魂师手札｜学院生活与炼化</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="sigil" aria-hidden="true">魂</span>
+          <div>
+            <div class="brand-title">
+              斗罗大陆<span style="color: var(--gold)"> · </span>魂师手札
+            </div>
+            <small>SOUL MASTER CHRONICLES</small>
+          </div>
+        </div>
+        <div class="top-right">
+          <span class="edition">世界与人物 · v9</span
+          ><button id="help" class="text-button">游玩指南 ↗</button>
+        </div>
+      </header>
+      <section id="setup" class="setup">
+        <div class="setup-head">
+          <span class="eyebrow">序章 · 由你书写的起点</span>
+          <h1>武魂、天赋，以及你的出身</h1>
+          <p>让命运掷骰，也可以亲自设定这一世的可能。</p>
+        </div>
+        <form id="character-form" class="setup-panel">
+          <div class="name-row">
+            <label for="name-input">你的名字</label
+            ><input
+              id="name-input"
+              name="name"
+              maxlength="12"
+              placeholder="留下你的名字"
+              value="云舟"
+              required
+              autocomplete="off"
+            />
+          </div>
+          <div class="awakening-grid">
+            <fieldset class="awakening-step">
+              <legend>01 · 确定武魂</legend>
+              <label class="field-label" for="soul-mode">选择方式</label
+              ><select id="soul-mode">
+                <option value="random">随机觉醒</option>
+                <option value="select">指定已有武魂</option>
+                <option value="custom">自定义武魂</option>
+              </select>
+              <div id="soul-random-panel" class="mode-panel">
+                <p>史诗 20% · 传说 15% · 神话 3%<br />开局前可不限次数重新抽取。</p>
+                <button type="button" id="soul-roll" class="full">随机武魂 ↻</button>
+              </div>
+              <div id="soul-select-panel" class="mode-panel" hidden>
+                <label class="field-label" for="soul-category">武魂分类</label>
+                <select id="soul-category">
+                  <option value="">全部分类</option>
+                </select>
+                <label class="field-label" for="soul-search">搜索名称或别名</label>
+                <input
+                  id="soul-search"
+                  type="search"
+                  maxlength="30"
+                  placeholder="例如：剑、凤凰、星杖"
+                />
+                <label class="field-label" for="chosen-soul">武魂图鉴</label
+                ><select id="chosen-soul" aria-describedby="soul-catalog-count"></select>
+                <small id="soul-catalog-count" aria-live="polite"></small>
+                <button type="button" id="confirm-soul" class="full">确定这个武魂</button>
+              </div>
+              <div id="soul-custom-panel" class="mode-panel" hidden>
+                <label class="field-label" for="custom-soul-name">武魂名称</label
+                ><input id="custom-soul-name" maxlength="16" placeholder="例如：星河古琴" />
+                <div class="two-fields">
+                  <div>
+                    <label class="field-label" for="custom-grade">品质</label
+                    ><select id="custom-grade">
+                      <option value="0">普通</option>
+                      <option value="1">优良</option>
+                      <option value="2">稀有</option>
+                      <option value="3">史诗</option>
+                      <option value="4">传说</option>
+                      <option value="5">神话</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="custom-type">系别</label
+                    ><select id="custom-type">
+                      <option>控制</option>
+                      <option>强攻</option>
+                      <option>敏攻</option>
+                      <option>防御</option>
+                      <option>辅助</option>
+                      <option>食物</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="button" id="confirm-custom-soul" class="full">确定自定义武魂</button>
+              </div>
+            </fieldset>
+            <fieldset id="talent-step" class="awakening-step" disabled>
+              <legend>02 · 确定先天魂力</legend>
+              <label class="field-label" for="talent-mode">选择方式</label
+              ><select id="talent-mode">
+                <option value="random">按武魂随机</option>
+                <option value="select">指定先天魂力</option>
+                <option value="custom">自定义数值</option>
+              </select>
+              <div id="talent-random-panel" class="mode-panel">
+                <p>高级武魂更容易抽到高天赋。<br />神话品质（含六翼天使）随机魂力固定 20 级。</p>
+                <button type="button" id="talent-roll" class="full">随机先天魂力 ↻</button>
+              </div>
+              <div id="talent-select-panel" class="mode-panel" hidden>
+                <label class="field-label" for="chosen-talent">先天魂力</label
+                ><select id="chosen-talent"></select
+                ><button type="button" id="confirm-talent" class="full">确定先天魂力</button>
+              </div>
+              <div id="talent-custom-panel" class="mode-panel" hidden>
+                <label class="field-label" for="custom-talent"
+                  >自定义魂力 · 1–10 或 20–99 的整数</label
+                ><input id="custom-talent" type="number" min="1" max="99" step="1" value="20" />
+                <p>
+                  自由开局可突破随机范围。仍需按顺序猎取魂环；每年固定 24 次经历；20
+                  级以上的天赋系数缓慢增长。
+                </p>
+                <button type="button" id="confirm-custom-talent" class="full">
+                  确定自定义魂力
+                </button>
+              </div>
+            </fieldset>
+          </div>
+          <section class="background-setup">
+            <h3>03 · 决定出身背景</h3>
+            <label class="field-label" for="background-mode">选择方式</label>
+            <select id="background-mode">
+              <option value="random">随机出身</option>
+              <option value="select">自选背景</option>
+              <option value="custom">自定义背景</option>
+            </select>
+            <div id="background-random-panel" class="mode-panel">
+              <button id="background-roll" type="button">随机背景 ↻</button>
+            </div>
+            <div id="background-select-panel" class="mode-panel" hidden>
+              <label class="field-label" for="chosen-background">出身背景</label
+              ><select id="chosen-background"></select
+              ><button id="confirm-background" type="button">确定这个背景</button>
+            </div>
+            <div id="background-custom-panel" class="mode-panel" hidden>
+              <label class="field-label" for="custom-background-name">背景名称</label
+              ><input id="custom-background-name" maxlength="20" placeholder="例如：琉璃宗学徒" />
+              <label class="field-label" for="custom-background-desc">背景故事（最多 200 字）</label
+              ><textarea id="custom-background-desc" maxlength="200" rows="3"></textarea>
+              <label class="field-label" for="custom-background-affiliation">社会身份</label
+              ><select id="custom-background-affiliation">
+                <option value="none">普通出身</option>
+                <option value="glazed">七宝琉璃宗弟子</option>
+                <option value="glazed_heir">七宝琉璃宗嫡系</option>
+              </select>
+              <div class="two-fields">
+                <label
+                  >初始金币（0–10000）<input
+                    id="custom-background-gold"
+                    type="number"
+                    min="0"
+                    max="10000"
+                    step="1"
+                    value="50" /></label
+                ><label
+                  >初始学识（0–30）<input
+                    id="custom-background-knowledge"
+                    type="number"
+                    min="0"
+                    max="30"
+                    step="0.1"
+                    value="0"
+                /></label>
+                <label
+                  >修炼收益修正（%）<input
+                    id="custom-background-train"
+                    type="number"
+                    min="-50"
+                    max="50"
+                    step="1"
+                    value="0"
+                /></label>
+                <label
+                  >研学收益修正（%）<input
+                    id="custom-background-study"
+                    type="number"
+                    min="-50"
+                    max="50"
+                    step="1"
+                    value="0"
+                /></label>
+                <label
+                  >攻击修正（%）<input
+                    id="custom-background-atk"
+                    type="number"
+                    min="-50"
+                    max="50"
+                    step="1"
+                    value="0"
+                /></label>
+                <label
+                  >防御修正（%）<input
+                    id="custom-background-def"
+                    type="number"
+                    min="-50"
+                    max="50"
+                    step="1"
+                    value="0"
+                /></label>
+                <label
+                  >速度修正（%）<input
+                    id="custom-background-speed"
+                    type="number"
+                    min="-50"
+                    max="50"
+                    step="1"
+                    value="0"
+                /></label>
+                <label
+                  >最大生命修正（%）<input
+                    id="custom-background-hp"
+                    type="number"
+                    min="-50"
+                    max="50"
+                    step="1"
+                    value="0"
+                /></label>
+                <label
+                  >最大精力修正（%）<input
+                    id="custom-background-mp"
+                    type="number"
+                    min="-50"
+                    max="50"
+                    step="1"
+                    value="0"
+                /></label>
+                <label
+                  >商店折扣修正（%）<input
+                    id="custom-background-discount"
+                    type="number"
+                    min="-50"
+                    max="50"
+                    step="1"
+                    value="0"
+                /></label>
+                <label
+                  >学院培养修正（%）<input
+                    id="custom-background-academy"
+                    type="number"
+                    min="-50"
+                    max="50"
+                    step="1"
+                    value="0"
+                /></label>
+              </div>
+              <p class="muted">
+                各属性可设置 −50% 至 +50%。负数为减益，正数为增益；不限制总点数，方便自由开局。
+              </p>
+              <button id="confirm-custom-background" type="button">确定自定义背景</button>
+            </div>
+            <div id="background-result"></div>
+          </section>
+          <div id="roll-result" class="roll-result" aria-live="polite"></div>
+          <details class="roll-rules">
+            <summary>完整概率与魂力范围</summary>
+            <div class="probability-row">
+              <span>普通 15% · 1–6 级</span><span>优良 22% · 2–8 级</span
+              ><span>稀有 25% · 3–10 级</span><span>史诗 20% · 5–10 级</span
+              ><span>传说 15% · 7–10 级</span><span>神话 3% · 六翼天使固定 20 级</span>
+            </div>
+            <p>
+              先抽品质，再等概率抽取该档武魂。确定武魂后才可随机魂力；重选武魂会清除本次魂力结果。自定义神话武魂随机魂力为
+              固定 20 级。自选只提供 1–10 与 20；自定义可输入 20–99，11–19 不可用。
+            </p>
+          </details>
+          <div class="start-row">
+            <p>六岁启程 · 自由设定 · 当前进度自动保存</p>
+            <button id="begin" type="submit" class="primary" disabled>以此天赋，开始人生 →</button>
+          </div>
+        </form>
+      </section>
+      <div id="game" class="layout" hidden>
+        <aside class="sidebar" aria-label="角色状态">
+          <section class="character">
+            <div class="character-top">
+              <span id="spirit-mark" class="spirit-seal" aria-hidden="true"></span>
+              <div>
+                <h2 id="player-name"></h2>
+                <small id="player-class"></small>
+              </div>
+            </div>
+            <div class="spirit-label"><span>本命武魂</span><strong id="spirit-name"></strong></div>
+            <div class="level-block">
+              <strong id="level">01</strong><span>魂力等级<br />LEVEL</span>
+            </div>
+            <div class="stat hp">
+              <div class="stat-caption"><span>生命</span><span id="hp-value"></span></div>
+              <div class="meter"><i id="hp-bar"></i></div>
+            </div>
+            <div class="stat mp">
+              <div class="stat-caption"><span>精力</span><span id="mp-value"></span></div>
+              <div class="meter"><i id="mp-bar"></i></div>
+            </div>
+            <div class="stat xp">
+              <div class="stat-caption">
+                <span id="xp-label"></span><span id="xp-value" hidden></span>
+              </div>
+              <div class="meter"><i id="xp-bar"></i></div>
+            </div>
+            <div class="talent" id="talent"></div>
+            <div id="rings-mini" class="rings-mini" aria-label="已获得魂环"></div>
+            <div class="statuses" id="statuses" aria-label="持续状态"></div>
+            <div class="attribute-panel">
+              <div class="knowledge-line">
+                <span>学识</span><strong id="knowledge-value">0</strong>
+              </div>
+              <div id="combat-stats" class="combat-stat-grid"></div>
+              <p id="type-desc" class="type-description"></p>
+            </div>
+            <details class="background-details">
+              <summary id="background-label"></summary>
+              <p id="background-copy"></p>
+            </details>
+          </section>
+          <section class="sidebar-section">
+            <div class="resource"><span>金魂币</span><strong id="gold"></strong></div>
+            <div class="resource"><span>药草</span><strong id="herbs"></strong></div>
+            <button class="full supplies" id="shop">行旅补给 ↗</button>
+          </section>
+          <section class="sidebar-section">
+            <span class="eyebrow">大陆声望</span>
+            <div id="honor" class="honor"></div>
+            <div class="resource"><span>斗魂胜场</span><strong id="wins"></strong></div>
+            <button class="text-button" id="reset">重新开始</button>
+          </section>
+          <div class="save" id="save-status">已自动保存在本机</div>
+        </aside>
+        <main>
+          <section class="scene">
+            <div class="scene-head">
+              <span class="eyebrow" id="chapter-tag"></span>
+              <div class="scene-time"><span id="day"></span> · <span id="age"></span></div>
+            </div>
+            <h1 id="chapter-title"></h1>
+            <p id="chapter-copy"></p>
+            <div class="chapter-track" id="chapter-track" aria-label="地区进度"></div>
+            <div class="year-progress">
+              <div class="meter"><i id="year-bar"></i></div>
+              <small id="year-note"></small>
+            </div>
+          </section>
+          <div class="objective" id="objective"></div>
+          <nav class="tabs" aria-label="游戏页面">
+            <button data-screen="journey" class="active" aria-pressed="true">区域生活</button
+            ><button data-screen="rings" aria-pressed="false">武魂与魂环</button
+            ><button data-screen="map" aria-pressed="false">大陆行程</button
+            ><button data-screen="bones" aria-pressed="false">学识魂骨</button
+            ><button data-screen="academy" aria-pressed="false">学院档案</button
+            ><button data-screen="herbs" aria-pressed="false">药圃炼化</button
+            ><button data-screen="social" aria-pressed="false">社交同行</button
+            ><button data-screen="market" aria-pressed="false">商城拍卖</button
+            ><button data-screen="world" aria-pressed="false">世界时间轴</button
+            ><button data-screen="ai" aria-pressed="false">模型连接</button
+            ><button data-screen="journal" aria-pressed="false">成长纪事</button>
+          </nav>
+          <div id="pity-note" class="pity-note"></div>
+          <section id="training-status" class="training-status" hidden></section>
+          <section id="encounter" class="encounter" aria-live="polite" hidden></section>
+          <section id="battle-hud" class="battle-hud" aria-label="双方战斗状态" hidden></section>
+          <div id="main-content"></div>
+        </main>
+      </div>
+      <footer>
+        <span>斗罗大陆 · 第一部世界观 · 非官方同人小游戏</span><span>一处生活，一生修行。</span>
+      </footer>
+    </div>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title"></h2>
+        <button id="modal-close" aria-label="关闭">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
